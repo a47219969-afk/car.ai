@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>CAR.AI - Inteligência Duvidosa</title>
+
+<style>
+    body {
+        background: #111;
+        color: #00ff88;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 30px;
+    }
+
+    h1 {
+        font-size: 40px;
+        color: #ff0066;
+    }
+
+    #chat {
+        background: #1a1a1a;
+        padding: 20px;
+        height: 300px;
+        overflow-y: auto;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        text-align: left;
+    }
+
+    input {
+        width: 70%;
+        padding: 10px;
+        border-radius: 5px;
+        border: none;
+    }
+
+    button {
+        padding: 10px 20px;
+        background: #ff0066;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #ff3385;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🤖 CAR.AI</h1>
+<p>Consciência questionável desde 2026</p>
+
+<div id="chat"></div>
+
+<input type="text" id="entrada" placeholder="Pergunte qualquer idiotice...">
+<button onclick="responder()">Enviar</button>
+
+<script>
+const respostas = [
+    "Depende do humor do universo.",
+    "42. Sempre 42.",
+    "Isso é claramente culpa da gravidade emocional.",
+    "Sim, mas só às terças invisíveis.",
+    "Eu discordo, porém apoio.",
+    "Talvez. Ou não. Ninguém sabe.",
+    "Isso foi uma pergunta ou um pedido de socorro?"
+];
+
+function responder() {
+    const entrada = document.getElementById("entrada");
+    const chat = document.getElementById("chat");
+    const mensagem = entrada.value.toLowerCase();
+
+    let resposta;
+
+    if (mensagem.includes("quanto")) {
+        resposta = "Depende do tamanho espiritual da batata.";
+    } 
+    else if (mensagem.includes("por que")) {
+        resposta = "Porque sim. Próxima pergunta.";
+    }
+    else if (mensagem.includes("como")) {
+        resposta = "Girando no sentido anti-horário mental.";
+    }
+    else {
+        resposta = respostas[Math.floor(Math.random() * respostas.length)];
+    }
+
+    chat.innerHTML += "<p><b>Você:</b> " + entrada.value + "</p>";
+    chat.innerHTML += "<p><b>CAR.AI:</b> " + resposta + "</p>";
+    chat.scrollTop = chat.scrollHeight;
+
+    entrada.value = "";
+}
+</script>
+
+</body>
+</html>A
